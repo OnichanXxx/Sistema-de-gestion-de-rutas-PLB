@@ -1,0 +1,192 @@
+<div class="card mt-4">
+
+    <div class="card-header">
+        <h5>Tiendas registradas</h5>
+    </div>
+
+    <div class="card-body">
+
+        <ul class="list-group">
+
+            {% for t in tiendas %}
+
+                <li class="list-group-item">
+
+                    <strong>
+                        {{ t.nombre_tienda }}
+                    </strong>
+
+                    <br>
+
+                    {{ t.calle }} {{ t.numero_ext }},
+                    {{ t.colonia }}
+
+                    <br>
+
+                    {{ t.municipio }}, {{ t.estado }}
+
+                    <div class="mt-2">
+
+                        <button
+                            class="btn btn-sm btn-primary"
+                            type="button"
+                            data-bs-toggle="modal"
+                            data-bs-target="#modalTienda{{ t.id }}"
+                        >
+                            Ver más
+                        </button>
+
+                        <a href="{% url 'editar_tienda' t.id %}"
+                        class="btn btn-sm btn-warning">
+
+                            Editar
+
+                        </a>
+
+                    </div>
+
+                </li>
+
+            {% empty %}
+
+                <li class="list-group-item">
+                    No hay tiendas registradas
+                </li>
+
+            {% endfor %}
+
+        </ul>
+
+    </div>
+
+</div>
+
+
+<!-- MODALES -->
+
+{% for t in tiendas %}
+
+<div class="modal fade"
+     id="modalTienda{{ t.id }}"
+     tabindex="-1">
+
+    <div class="modal-dialog modal-lg">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title">
+                    {{ t.nombre_tienda }}
+                </h5>
+
+                <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <div class="mb-3">
+
+                    <h6>Dirección</h6>
+                    <ul>
+                    <li>
+                        {{ t.calle }} {{ t.numero_ext }}
+
+                        {% if t.numero_interior %}
+                            Int. {{ t.numero_interior }}
+                        {% endif %}
+
+                        <br>
+
+                        {{ t.colonia }},
+                        {{ t.municipio }},
+                        {{ t.estado }}
+                    </li>
+                    </ul>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <h6>Encargado</h6>
+                    <ul>
+                    <li>
+                        {{ t.nombre_encargado }}
+                    </li>
+                    </ul>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <h6>Teléfono</h6>
+                    <ul>
+                    <li>
+                        {{ t.numero_telefonico }}
+                    </li>
+                    </ul>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <h6>Google Maps</h6>
+
+                    {% if t.ubicacion_google_maps %}
+
+                        <a href="{{ t.ubicacion_google_maps }}"
+                           target="_blank"
+                           class="btn btn-outline-primary btn-sm">
+
+                            Abrir ubicación
+
+                        </a>
+
+                    {% else %}
+
+                        <p>
+                            Sin ubicación registrada
+                        </p>
+
+                    {% endif %}
+
+                </div>
+
+                <div>
+
+                    <h6>Repartidores asignados</h6>
+
+                    <ul>
+
+                        {% for r in t.repartidores.all %}
+
+                            <li>
+                                {{ r.username }}
+                            </li>
+
+                        {% empty %}
+
+                            <li>
+                                Sin repartidores asignados
+                            </li>
+
+                        {% endfor %}
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endfor %}

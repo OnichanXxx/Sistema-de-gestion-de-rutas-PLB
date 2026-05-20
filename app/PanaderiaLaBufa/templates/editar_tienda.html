@@ -1,0 +1,191 @@
+{% extends "blank.html" %}
+
+{% block contenido %}
+
+<div class="card shadow">
+
+    <div class="card-header">
+
+        <h4 class="mb-0">
+            Editar tienda
+        </h4>
+
+    </div>
+
+    <div class="card-body">
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Nombre de la tienda
+                </label>
+
+                <input
+                    type="text"
+                    name="nombre_tienda"
+                    class="form-control"
+                    value="{{ tienda.nombre_tienda }}"
+                    required
+                >
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Calle
+                </label>
+
+                <input
+                    type="text"
+                    name="calle"
+                    class="form-control"
+                    value="{{ tienda.calle }}"
+                    required
+                >
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Número exterior
+                </label>
+
+                <input
+                    type="text"
+                    name="numero_ext"
+                    class="form-control"
+                    value="{{ tienda.numero_ext }}"
+                    required
+                >
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Número interior
+                </label>
+
+                <input
+                    type="text"
+                    name="numero_interior"
+                    class="form-control"
+                    value="{{ tienda.numero_interior }}"
+                >
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Colonia
+                </label>
+
+                <input
+                    type="text"
+                    name="colonia"
+                    class="form-control"
+                    value="{{ tienda.colonia }}"
+                    required
+                >
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Municipio
+                </label>
+
+                <input
+                    type="text"
+                    name="municipio"
+                    class="form-control"
+                    value="{{ tienda.municipio }}"
+                    required
+                >
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Estado
+                </label>
+
+                <input
+                    type="text"
+                    name="estado"
+                    class="form-control"
+                    value="{{ tienda.estado }}"
+                    required
+                >
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Encargado
+                </label>
+
+                <input
+                    type="text"
+                    name="nombre_encargado"
+                    class="form-control"
+                    value="{{ tienda.nombre_encargado }}"
+                    required
+                >
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Número telefónico
+                </label>
+
+                <input
+                    type="text"
+                    name="numero_telefonico"
+                    class="form-control"
+                    value="{{ tienda.numero_telefonico }}"
+                    required
+                >
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Google Maps
+                </label>
+
+                <textarea
+                    name="ubicacion_google_maps"
+                    class="form-control"
+                >{{ tienda.ubicacion_google_maps }}</textarea>
+
+            </div>
+
+            <button
+                type="submit"
+                class="btn btn-success">
+
+                Guardar cambios
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

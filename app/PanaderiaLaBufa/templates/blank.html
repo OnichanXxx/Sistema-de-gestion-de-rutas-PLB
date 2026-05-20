@@ -1,0 +1,91 @@
+{% load static %}
+<!DOCTYPE html>
+<html data-bs-theme="light" lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+    <title>Panadería La Bufa</title>
+
+    <link rel="stylesheet" href="{% static 'bootstrap/css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/Nunito.css' %}">
+    <link rel="stylesheet" href="{% static 'fonts/fontawesome-all.min.css' %}">
+</head>
+
+<body>
+
+    <!-- TOP BAR -->
+    <nav class="navbar navbar-expand bg-white shadow-sm px-3">
+
+        <div class="container-fluid">
+
+            <!-- BRAND -->
+            <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+
+                <i class="fas fa-bread-slice text-primary"></i>
+
+                <span class="fw-bold">
+                    Panadería La Bufa
+                </span>
+
+            </a>
+
+            <!-- USER MENU -->
+            <div class="ms-auto">
+
+                <div class="dropdown">
+
+                    <a class="dropdown-toggle text-decoration-none text-dark"
+                       data-bs-toggle="dropdown"
+                       href="#">
+
+                        {{ request.user.username }}
+
+                    </a>
+
+                    <ul class="dropdown-menu dropdown-menu-end">
+
+                        <li>
+                            <a class="dropdown-item" href="#">
+                                Perfil
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="dropdown-item text-danger" href="#">
+                                Cerrar sesión
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+    <!-- CONTENT -->
+    <main class="container py-4">
+
+        {% block contenido %}
+        {% endblock %}
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="text-center py-3 border-top bg-light">
+
+        <small>
+            Copyright © Panadería La Bufa 2026
+        </small>
+
+    </footer>
+
+    <script src="{% static 'bootstrap/js/bootstrap.min.js' %}"></script>
+    <script src="{% static 'js/theme.js' %}"></script>
+
+</body>
+</html>

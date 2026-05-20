@@ -1,0 +1,93 @@
+{% extends "blank.html" %}
+
+{% block contenido %}
+
+<div class="container mt-4">
+
+    <h3>Mis tiendas asignadas</h3>
+
+    <div class="row">
+
+        {% for tienda in tiendas %}
+
+            <div class="col-md-6">
+
+                <div class="card mb-3">
+
+                    <div class="card-body">
+
+                        <h5>
+                            {{ tienda.nombre_tienda }}
+                        </h5>
+
+<div class="small text-muted">
+
+    <div>
+        <strong>Dirección:</strong>
+        {{ tienda.calle }} {{ tienda.numero_ext }}, {{ tienda.colonia }}, {{ tienda.municipio }}
+    </div>
+
+    <div>
+        <strong>Encargado:</strong>
+        {{ tienda.nombre_encargado }}
+    </div>
+
+    <div>
+        <strong>Teléfono:</strong>
+        {{ tienda.numero_telefonico }}
+    </div>
+
+    <div>
+        <strong>Ubicación:</strong>
+
+        {% if tienda.ubicacion_google_maps %}
+
+            <a href="{{ tienda.ubicacion_google_maps }}"
+               target="_blank"
+               rel="noopener noreferrer">
+                Ver en Google Maps
+            </a>
+
+        {% else %}
+            No disponible
+        {% endif %}
+
+    </div>
+
+</div>
+
+                        <form method="POST">
+
+                            {% csrf_token %}
+
+                            <input type="hidden" name="tienda_id" value="{{ tienda.id }}">
+
+                            <input type="number"
+                                   name="monto"
+                                   step="0.01"
+                                   class="form-control mb-2"
+                                   placeholder="Finiquito">
+
+                            <button class="btn btn-success btn-sm">
+                                Guardar finiquito
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        {% empty %}
+
+            <p>No tienes tiendas asignadas</p>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

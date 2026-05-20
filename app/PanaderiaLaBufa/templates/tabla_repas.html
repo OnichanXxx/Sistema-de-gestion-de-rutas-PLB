@@ -1,0 +1,185 @@
+<div class="card mt-4">
+
+    <div class="card-header">
+        <h5>Repartidores registrados</h5>
+    </div>
+
+    <div class="card-body">
+
+        <table class="table table-striped">
+
+            <thead>
+
+                <tr>
+                    <th>Repartidor</th>
+                    <th>Total finiquito</th>
+                    <th>Acciones</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for item in datos_repartidores %}
+
+                    <tr>
+
+                        <td>
+                            {{ item.repartidor.username }}
+                        </td>
+
+                        <td>
+                            ${{ item.total }}
+                        </td>
+
+                        <td>
+
+                            <button class="btn btn-sm btn-primary"
+                                    type="button"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#modalRepartidor{{ item.repartidor.id }}">
+
+                                Ver detalle
+
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+                {% empty %}
+
+                    <tr>
+
+                        <td colspan="3">
+                            No hay repartidores registrados
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+<!-- MODALES FUERA DE LA TABLA -->
+
+{% for item in datos_repartidores %}
+
+<div class="modal fade"
+     id="modalRepartidor{{ item.repartidor.id }}"
+     tabindex="-1">
+
+    <div class="modal-dialog modal-lg">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title">
+                    {{ item.repartidor.username }}
+                </h5>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+<div class="modal-body">
+
+    <h6 class="mb-3">
+        Total de ruta:
+        <strong>
+            ${{ item.total }}
+        </strong>
+    </h6>
+
+    <table class="table table-striped">
+
+        <thead>
+
+            <tr>
+                <th>Tienda</th>
+                <th>Monto</th>
+                <th>Estado</th>
+                <th>Acción</th>
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            {% for tienda_info in item.tiendas %}
+
+                {% for f in tienda_info.tienda.finiquito_set.all %}
+
+                    <tr>
+
+                        <td>
+                            {{ f.tienda.nombre_tienda }}
+                        </td>
+
+                        <td>
+                            ${{ f.monto }}
+                        </td>
+
+                        <td>
+                            {{ f.estado }}
+                        </td>
+
+                        <td>
+
+                            {% if f.estado == "pendiente" %}
+
+                                <a href="{% url 'marcar_entregado' f.id %}"
+                                   class="btn btn-sm btn-success">
+                                    Marcar entregado
+                                </a>
+
+                            {% else %}
+
+                                <span class="text-success">
+                                    OK
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                {% empty %}
+
+                    <tr>
+
+                        <td colspan="4">
+                            Sin finiquitos registrados
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endfor %}

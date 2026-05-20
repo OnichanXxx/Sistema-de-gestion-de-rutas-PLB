@@ -1,0 +1,62 @@
+<div class="card mt-4">
+
+    <div class="card-header">
+        <h5>Asignar tiendas a repartidor</h5>
+    </div>
+
+    <div class="card-body">
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <input type="hidden" name="asignar_tiendas" value="1">
+
+            <div class="mb-3">
+
+                <label>Repartidor</label>
+
+                <select name="repartidor" class="form-control" required>
+
+                    {% for r in repartidores %}
+                        <option value="{{ r.id }}">
+                            {{ r.username }}
+                        </option>
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label>Tiendas</label>
+
+                {% for t in tiendas %}
+
+                    <div class="form-check">
+
+                        <input type="checkbox"
+                               name="tiendas"
+                               value="{{ t.id }}"
+                               class="form-check-input">
+
+                        <label class="form-check-label">
+                            {{ t.nombre_tienda }}
+                        </label>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+            <button class="btn btn-primary">
+                Asignar
+            </button>
+
+        </form>
+
+    </div>
+
+</div>

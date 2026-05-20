@@ -1,0 +1,43 @@
+<div class="card mt-4">
+
+    <div class="card-header">
+        <h5>Crear tienda</h5>
+    </div>
+
+    <div class="card-body">
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <input type="hidden" name="crear_tienda" value="1">
+
+            <input class="form-control mb-2" name="nombre_tienda" placeholder="Nombre de la tienda">
+
+            <input class="form-control mb-2" name="calle" placeholder="Calle">
+
+            <input class="form-control mb-2" name="numero_ext" placeholder="Número exterior">
+
+            <input class="form-control mb-2" name="numero_interior" placeholder="Número interior">
+
+            <input class="form-control mb-2" name="colonia" placeholder="Colonia">
+
+            <input class="form-control mb-2" name="municipio" placeholder="Municipio">
+
+            <input class="form-control mb-2" name="estado" placeholder="Estado">
+
+            <input class="form-control mb-2" name="ubicacion_google_maps" placeholder="Google Maps">
+
+            <input class="form-control mb-2" name="nombre_encargado" placeholder="Nombre del encargado">
+
+            <input class="form-control mb-2" name="numero_telefonico" placeholder="Número telefonico">
+
+            <button class="btn btn-primary">
+                Crear tienda
+            </button>
+
+        </form>
+
+    </div>
+
+</div>

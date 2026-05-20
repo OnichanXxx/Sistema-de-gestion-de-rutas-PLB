@@ -1,0 +1,122 @@
+{% extends "blank.html" %}
+
+{% block contenido %}
+<div class="accordion" id="adminPanel">
+
+    <!-- REPARTIDORES -->
+    <div class="accordion-item">
+
+        <h2 class="accordion-header">
+            <button class="accordion-button" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#repas">
+
+                Repartidores
+            </button>
+        </h2>
+
+        <div id="repas" class="accordion-collapse collapse show"
+             data-bs-parent="#adminPanel">
+
+            <div class="accordion-body">
+                {% include "tabla_repas.html" %}
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- TIENDAS -->
+    <div class="accordion-item">
+
+        <h2 class="accordion-header">
+            <button class="accordion-button collapsed"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#tiendas">
+
+                Tiendas
+            </button>
+        </h2>
+
+        <div id="tiendas" class="accordion-collapse collapse"
+             data-bs-parent="#adminPanel">
+
+            <div class="accordion-body">
+                {% include "tabla_tiendas.html" %}
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ASIGNACIÓN -->
+    <div class="accordion-item">
+
+        <h2 class="accordion-header">
+            <button class="accordion-button collapsed"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#asignacion">
+
+                Asignar rutas
+            </button>
+        </h2>
+
+        <div id="asignacion" class="accordion-collapse collapse"
+             data-bs-parent="#adminPanel">
+
+            <div class="accordion-body">
+                {% include "asignar_rutas.html" %}
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- USUARIOS -->
+    <div class="accordion-item">
+
+        <h2 class="accordion-header">
+            <button class="accordion-button collapsed"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#usuarios">
+
+                Crear usuarios
+            </button>
+        </h2>
+
+        <div id="usuarios" class="accordion-collapse collapse"
+             data-bs-parent="#adminPanel">
+
+            <div class="accordion-body">
+                {% include "crear_usuario.html" %}
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- TIENDAS CREACIÓN -->
+    <div class="accordion-item">
+
+        <h2 class="accordion-header">
+            <button class="accordion-button collapsed"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#crearTiendas">
+
+                Crear tienda
+            </button>
+        </h2>
+
+        <div id="crearTiendas" class="accordion-collapse collapse"
+             data-bs-parent="#adminPanel">
+
+            <div class="accordion-body">
+                {% include "crear_tienda.html" %}
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+{% endblock %}
